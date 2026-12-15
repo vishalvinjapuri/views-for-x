@@ -3,7 +3,8 @@
 <p align="center">Bring view counts back next to likes on your X timeline.</p>
 <p align="center">
   <a href="https://github.com/vishalvinjapuri/views-for-x/releases/latest/download/views-for-x.zip"><strong>Download for Chrome (.zip)</strong></a> &nbsp; · &nbsp;
-  <a href="#install-in-chrome">Install guide</a> &nbsp; · &nbsp;
+  <a href="#install-with-an-agent">Install with an agent</a> &nbsp; · &nbsp;
+  <a href="#install-in-chrome">Manual install</a> &nbsp; · &nbsp;
   <a href="PRIVACY.md">Privacy</a>
 </p>
 
@@ -12,6 +13,30 @@
 | ![X timeline post with no view count beside likes](media/before.png) | ![Same post with 128.4K views beside likes](media/after.png) |
 
 Views for X uses the counts X already sends to your browser. It works on Home, profiles, replies, threads and other feeds with a standard post action row. It makes no extra requests. Hover over a count to see the exact number.
+
+## Install with an agent
+
+Copy this prompt into an agent that can manage files and control desktop Chrome. If you use multiple profiles, add the profile name to the first line.
+
+```text
+Install Views for X in the Chrome profile I use for X.
+Ask which profile if it's unclear. Use my existing desktop browser.
+
+1. Open chrome://extensions and check for Views for X first.
+2. Get views-for-x.zip from the latest release at
+   https://github.com/vishalvinjapuri/views-for-x/releases/latest
+   Skip the download if the current version is already installed.
+3. For a new install, unzip into a permanent folder such as
+   Documents/Views-for-X. Confirm manifest.json is at its root.
+   Enable Developer mode, click Load unpacked and select that folder.
+4. For an older unpacked install, update the existing folder and click
+   Reload. Preserve local edits and never load a second copy.
+5. Confirm the extension is enabled. Open a fresh x.com/home tab and
+   check for a visible [data-views-for-x] count next to likes.
+   Leave my posts, account and other tabs untouched.
+6. Report the version, install path and what you verified. If Chrome
+   blocks automation, tell me the exact next click and folder to select.
+```
 
 ## Install in Chrome
 
