@@ -17,6 +17,8 @@ Views for X uses the counts X already sends to your browser. It works on Home, p
 
 **Available now as an unpacked extension for desktop Chrome.** Chrome Web Store version coming soon.
 
+![Five steps to install Views for X in desktop Chrome](media/install.gif)
+
 1. **[Download views-for-x.zip](https://github.com/vishalvinjapuri/views-for-x/releases/latest/download/views-for-x.zip)** and unzip it. Move the extracted folder somewhere permanent, such as Documents.
 2. **Open the Extensions page.** Paste `chrome://extensions` into Chrome’s address bar and press Enter.
 3. **Turn on Developer mode** in the upper right, then click **Load unpacked** in the upper left.
