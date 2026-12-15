@@ -48,7 +48,14 @@
     const extras = [prefs.pace && m.pace, prefs.rate && m.percent].filter(Boolean);
     if (width < 500) extras.splice(1);
     if (width < 420) extras.length = 0;
-    const key = [id,width,views,actions,time.dateTime,prefs.pace,prefs.rate,...extras].join('|');
+    // Follow X's display size and theme, including rows with zero replies.
+    const reply = row.querySelector('[data-testid="reply"]') || like;
+    const label = row.querySelector('[data-testid="app-text-transition-container"] span span');
+    const icon = reply.querySelector('svg');
+    const font = label && getComputedStyle(label).font;
+    const size = icon && getComputedStyle(icon).width;
+    const color = reply.querySelector('[style*="color"]')?.style.color || 'rgb(113, 118, 123)';
+    const key = [id,width,font,size,color,views,actions,time.dateTime,prefs.pace,prefs.rate,...extras].join('|');
     if (previous?.dataset.viewsForX === key && cell.nextElementSibling === previous) return;
     previous?.remove();
     const el = document.createElement('span');
@@ -56,14 +63,16 @@
     el.setAttribute('role','img');
     el.setAttribute('aria-label',m.title.replaceAll('\n',', '));
     el.title = m.title;
-    el.style.color = (row.querySelector('[data-testid="reply"]') || like).querySelector('[style*="color"]')?.style.color || 'rgb(113, 118, 123)';
+    el.style.color = color;
+    if (font) el.style.font = font;
     const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox','0 0 24 24');
     svg.setAttribute('aria-hidden','true');
     const bars = document.createElementNS(svg.namespaceURI,'path');
-    bars.setAttribute('d','M4 20V11M9.3 20V4M14.7 20V8M20 20V6');
+    if (size && parseFloat(size)) svg.style.width = svg.style.height = size;
+    bars.setAttribute('d','M5 21v-9M9.75 21V3M14.5 21V6M19.25 21V8');
     bars.setAttribute('stroke','currentColor');
-    bars.setAttribute('stroke-width','2.2');
+    bars.setAttribute('stroke-width','2');
     svg.append(bars);
     el.append(svg,m.views);
     for (const text of extras) {

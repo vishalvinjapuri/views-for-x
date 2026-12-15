@@ -4,21 +4,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Views for X</title>
 <link rel="stylesheet" href="popup.css">
-<header><img src="icons/48.png" alt="" width="30" height="30"><h1>Views for X</h1><label class="switch"><input type="checkbox" id="enabled" aria-label="Show view counts" checked><span></span></label></header>
+<header>
+  <img src="icons/128.png" width="36" height="36" alt="">
+  <h1>Views for X</h1>
+</header>
 <main>
-<section aria-label="Example preview">
-<div class="sample">Timeline preview</div>
-<div class="line"><svg viewBox="0 0 24 24"><path d="M12 3C6 3 3 6 3 11s4 8 9 8h2l5 3v-6c5-6 1-13-7-13Z"/></svg>24
-<svg viewBox="0 0 24 24"><path d="M2 9l4-4 4 4M6 5v10q0 3 3 3h4m9-3-4 4-4-4m4 4V9q0-3-3-3h-4"/></svg>56
-<svg viewBox="0 0 24 24"><path d="M12 21C-8 8 7-2 12 7c5-9 20 1 0 14Z"/></svg>840
-<strong><svg viewBox="0 0 24 24"><path d="M4 20V11M9 20V4M15 20V8M20 20V6"/></svg>48K</strong></div>
-<div id="extra"></div>
-</section>
-<fieldset>
-<label><div>Views per hour<small>Average since the post went live.</small></div><span class="switch"><input type="checkbox" id="pace"><span></span></span></label>
-<label><div>Engagement rate<small>Likes, reposts and replies ÷ views.</small></div><span class="switch"><input type="checkbox" id="rate"><span></span></span></label>
-</fieldset>
-<footer>Hover over a count for exact numbers.</footer>
+  <label>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21v-9M9.75 21V3M14.5 21V6M19.25 21V8"/></svg>
+    <span>Show view counts<small>Next to likes on your timeline</small></span>
+    <input type="checkbox" role="switch" id="enabled" checked>
+  </label>
+  <fieldset>
+    <legend>Additional metrics</legend>
+    <label>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2.5"/></svg>
+      <span>Views per hour<small>Average since posting</small></span>
+      <input type="checkbox" role="switch" id="pace">
+    </label>
+    <label>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/></svg>
+      <span>Engagement rate<small>Likes, replies and reposts ÷ views</small></span>
+      <input type="checkbox" role="switch" id="rate">
+    </label>
+  </fieldset>
 </main>
 <script src="popup.js"></script>
 </html>

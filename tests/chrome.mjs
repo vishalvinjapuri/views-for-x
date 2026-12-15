@@ -22,7 +22,8 @@ try {
   const payload = {data:{entries:[entry('123','10000'),entry('321','0'),entry('333',null)]}};
   const time = new Date(Date.now()-2*3600000).toISOString();
   const markup = post=>`<article data-testid="tweet"><a href="/demo/status/${post}"><time datetime="${time}"></time></a>
-    <div role="group" style="display:flex;width:520px"><div style="flex:1"><button data-testid="like">Like</button></div><button style="position:relative;right:-8px">Share</button></div></article>`;
+    <div role="group" style="display:flex;width:520px"><div style="flex:1"><button data-testid="like"><svg style="width:18.75px"></svg>
+    <span data-testid="app-text-transition-container"><span><span style="font:14px/18px Arial">90</span></span></span></button></div><button style="position:relative;right:-8px">Share</button></div></article>`;
   await p.route('**/*', route=>{
     const u = route.request().url();
     calls.push(u);
@@ -35,6 +36,9 @@ try {
   await counts.first().waitFor({timeout:4000});
   assert.equal(await counts.count(),1);
   assert.equal(await counts.textContent(),'10K');
+  assert.equal(await counts.locator('svg').evaluate(e=>getComputedStyle(e).width),'18.75px');
+  assert.equal(await counts.evaluate(e=>getComputedStyle(e).fontSize),'14px');
+  assert.equal(await counts.evaluate(e=>e.offsetWidth === e.previousElementSibling.offsetWidth),true);
   assert.match(await counts.getAttribute('title'),/10,000 views/);
   await popup.locator('#rate').check();
   await popup.locator('#pace').check();
@@ -42,6 +46,7 @@ try {
   assert.match(await counts.textContent(),/5K\/h/);
   await popup.locator('#enabled').uncheck();
   await counts.first().waitFor({state:'detached'});
+  assert.equal(await popup.locator('#pace').isDisabled(),true);
   await popup.locator('#enabled').check();
   await counts.first().waitFor();
   await p.locator('time').first().evaluate(e=>e.parentNode.href='/demo/status/321');

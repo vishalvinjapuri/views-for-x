@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Views for X – Restore Timeline View Counts",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "See view counts next to likes on X, with optional average views per hour and engagement rates. No extra requests.",
   "permissions": ["storage"],
   "icons": {"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png","128":"icons/128.png"},
