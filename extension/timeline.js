@@ -32,6 +32,7 @@
     const like = article.querySelector('[data-testid="like"],[data-testid="unlike"]');
     const row = like?.closest('[role="group"]');
     const previous = article.querySelector(marker);
+    if (row) layout.observe(row);
     if (!prefs.enabled || !row || !id || !cache.has(id) ||
         row.querySelector('a[href*="/analytics"], [data-testid="analytics"]') ||
         location.pathname.match(/\/status\/(\d+)/)?.[1] === id) {
@@ -50,19 +51,34 @@
     if (width < 420) extras.length = 0;
     // Follow X's display size and theme, including rows with zero replies.
     const reply = row.querySelector('[data-testid="reply"]') || like;
-    const label = row.querySelector('[data-testid="app-text-transition-container"] span span');
+    const counter = row.querySelector('[data-testid="app-text-transition-container"]');
+    const label = counter?.querySelector(':scope > span > span') || counter?.querySelector('span');
     const icon = reply.querySelector('svg');
     const font = label && getComputedStyle(label).font;
+    // X aligns the 13px inline number to the baseline of a 15px line.
+    // Centering the smaller line directly shifts it upward at fractional zoom.
+    const line = counter || reply.querySelector('[style*="color"]');
+    const lineFont = line && getComputedStyle(line).font;
     const size = icon && getComputedStyle(icon).width;
     const color = reply.querySelector('[style*="color"]')?.style.color || 'rgb(113, 118, 123)';
-    const key = [id,width,font,size,color,views,actions,time.dateTime,prefs.pace,prefs.rate,...extras].join('|');
+    const key = [id,width,font,lineFont,size,color,views,actions,time.dateTime,prefs.pace,prefs.rate,...extras].join('|');
     if (previous?.dataset.viewsForX === key && cell.nextElementSibling === previous) return;
     previous?.remove();
     const el = document.createElement('span');
     el.dataset.viewsForX = key;
     el.setAttribute('role','img');
     el.setAttribute('aria-label',m.title.replaceAll('\n',', '));
-    el.title = m.title;
+    const metric = document.createElement('span');
+    metric.className = 'vfx-metric';
+    metric.title = m.title;
+    const graphic = document.createElement('span');
+    graphic.className = 'vfx-icon';
+    const baseline = document.createElement('span');
+    baseline.className = 'vfx-line';
+    if (lineFont) baseline.style.font = lineFont;
+    const number = document.createElement('span');
+    number.style.font = font || '400 13px/16px TwitterChirp, system-ui, sans-serif';
+    number.textContent = m.views;
     el.style.color = color;
     if (font) el.style.font = font;
     const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -74,7 +90,10 @@
     bars.setAttribute('stroke','currentColor');
     bars.setAttribute('stroke-width','2');
     svg.append(bars);
-    el.append(svg,m.views);
+    graphic.append(svg);
+    baseline.append(number);
+    metric.append(graphic, baseline);
+    el.append(metric);
     for (const text of extras) {
       const extra = document.createElement('small');
       extra.textContent = text;
@@ -88,6 +107,8 @@
     if (row.scrollWidth > naturalWidth+1) el.style.display = 'none';
   }
   const observer = new MutationObserver(queue);
+  const layout = new ResizeObserver(queue);
+  layout.observe(document.documentElement);
   observer.observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['href','datetime','data-testid']});
   window.addEventListener('resize',queue);
   chrome.storage.local.get(prefs).then(values => { Object.assign(prefs, values); queue(); });
