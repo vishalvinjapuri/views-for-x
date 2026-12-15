@@ -11,7 +11,7 @@
 |:---:|:---:|
 | ![X timeline post with no view count beside likes](media/before.png) | ![Same post with 128.4K views beside likes](media/after.png) |
 
-Views for X uses the counts X already sends to your browser. It works as you scroll, without opening posts or making extra requests. Hover over a count to see the exact number.
+Views for X uses the counts X already sends to your browser. It works on Home, profiles, replies, threads and other feeds with a standard post action row. It makes no extra requests. Hover over a count to see the exact number.
 
 ## Install in Chrome
 

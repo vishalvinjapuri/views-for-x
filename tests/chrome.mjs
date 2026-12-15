@@ -88,5 +88,25 @@ try {
   assert.equal(await counts.count(),1);
   assert.deepEqual(errors,[]);
   assert.equal(calls.length,4);
+  // Each surface should work on a cold load, with no home feed cache.
+  for (const [path, operation] of [
+    ['/demo', 'UserOriginalsTimeline'],
+    ['/demo/with_replies', 'UserRepliesTimeline'],
+    ['/demo/status/123', 'TweetDetail'],
+    ['/i/lists/42', 'ListLatestTweetsTimeline'],
+    ['/i/communities/42', 'CommunityTimeline'],
+    ['/search', 'SearchTimeline'],
+    ['/i/bookmarks', 'Bookmarks']
+  ]) {
+    await p.goto('https://x.com'+path);
+    await p.evaluate(async op=>{await (await fetch('/i/api/graphql/demo/'+op)).json()},operation);
+    await counts.first().waitFor({timeout:3000});
+    assert.equal(await counts.count(),1);
+    await p.locator('article').first().evaluate(a=>a.insertAdjacentHTML('afterbegin','<a href="/demo/status/123/analytics">10K Views</a>'));
+    await counts.first().waitFor({state:'detached'});
+    await p.locator('a[href$="/analytics"]').first().evaluate(a=>a.remove());
+    await counts.first().waitFor({timeout:3000});
+  }
+  assert.deepEqual(errors,[]);
   console.log('PASS — MV3 loading, XHR, fetch, existing views, missing data, recycled rows, late rows, preferences, no extra requests');
 } finally {await ctx.close()}

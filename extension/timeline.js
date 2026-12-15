@@ -32,10 +32,10 @@
     const like = article.querySelector('[data-testid="like"],[data-testid="unlike"]');
     const row = like?.closest('[role="group"]');
     const previous = article.querySelector(marker);
+    const native = article.querySelector('a[href*="/analytics"], [data-testid="analytics"], [data-testid="viewCount"]');
     if (row) layout.observe(row);
     if (!prefs.enabled || !row || !id || !cache.has(id) ||
-        row.querySelector('a[href*="/analytics"], [data-testid="analytics"]') ||
-        location.pathname.match(/\/status\/(\d+)/)?.[1] === id) {
+        native) {
       previous?.remove();
       return;
     }

@@ -5,8 +5,11 @@
   function timeline(url) {
     try {
       const u = new URL(url, location.href);
-      return ['x.com', 'api.x.com'].includes(u.hostname) &&
-        /\/graphql\/[^/]+\/(?:Home|Search|UserTweets|UserMedia|UserArticles|Likes|Bookmarks|TweetDetail|TweetResult|ListLatest|CommunityTweets|Explore|ConnectTab|FollowingTimeline)/.test(u.pathname);
+      if (!['x.com', 'api.x.com'].includes(u.hostname)) return false;
+      const op = u.pathname.match(/\/graphql\/[^/]+\/([A-Za-z0-9_]+)\/?$/)?.[1];
+      if (!op || /^(DM|Chat|Inbox|Message|Conversation|DirectMessage)/i.test(op)) return false;
+      // Profile, list and community operations change names across X rollouts.
+      return /Timeline|Tweets?|Posts?|Bookmarks|Search|UserMedia|UserArticles|Likes|Explore|Highlights|Favorites/.test(op);
     } catch { return false; }
   }
 
