@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Views for X – Restore Timeline View Counts",
+  "version": "1.0.0",
+  "description": "See view counts next to likes on X, with optional average views per hour and engagement rates. No extra requests.",
+  "permissions": ["storage"],
+  "icons": {"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png","128":"icons/128.png"},
+  "action": {
+    "default_title": "Views for X",
+    "default_popup": "popup.html",
+    "default_icon": {"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png","128":"icons/128.png"}
+  },
+  "content_scripts": [
+    {"matches":["https://x.com/*"],"run_at":"document_start","js":["counts.js","timeline.js"],"css":["timeline.css"]},
+    {"matches":["https://x.com/*"],"run_at":"document_start","world":"MAIN","js":["reader.js"]}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "views-for-x",
+  "private": true,
+  "scripts": {
+    "test": "node tests/chrome.mjs",
+    "package": "mkdir -p dist && rm -f dist/views-for-x.zip && cd extension && zip -X -q ../dist/views-for-x.zip manifest.json *.js *.css popup.html icons/*.png"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
